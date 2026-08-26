@@ -1,6 +1,7 @@
 """HTTP-ish API handlers."""
 from __future__ import annotations
 
+from .search import search_tasks
 from .service import TaskService
 from .store import TaskStore
 
@@ -18,3 +19,7 @@ def handle_complete(request: dict) -> dict:
 
 def handle_list(request: dict) -> dict:
     return {"tasks": _service.owner_tasks(request["owner"])}
+
+
+def handle_search(request: dict) -> dict:
+    return {"results": search_tasks(request["q"], request["owner"])}
