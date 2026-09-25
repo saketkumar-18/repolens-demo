@@ -1,6 +1,8 @@
 """In-memory task store."""
 from __future__ import annotations
 
+import copy
+
 
 class TaskStore:
     """Stores tasks keyed by integer id. Ids are unique and immutable."""
@@ -16,7 +18,8 @@ class TaskStore:
         return task
 
     def get(self, task_id: int) -> dict | None:
-        return self._tasks.get(task_id)
+        task = self._tasks.get(task_id)
+        return copy.deepcopy(task) if task else None
 
     def list_by_owner(self, owner: str) -> list[dict]:
         return [t for t in self._tasks.values() if t["owner"] == owner]
